@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portfolio Duy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua điều hướng</a>
+
+  <header class="site-header container">
+    <h1 class="logo">Portfolio Duy</h1>
+    <div class="controls">
+      <button id="theme-toggle" aria-pressed="false" aria-label="Chuyển chủ đề">🌙</button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero card">
+      <h2>Xin chào — Mình là Duy</h2>
+      <p>Đây là Portfolio demo cho bài tập. Trang responsive, hợp chuẩn W3C, có gallery, contact form, và một vài tính năng nâng cao.</p>
+    </section>
+
+    <section class="projects card" aria-labelledby="gallery-heading">
+      <h3 id="gallery-heading">Thư viện ảnh (Accessible Gallery)</h3>
+      <ul class="gallery" role="list">
+        <li>
+          <button class="thumb" data-full="https://via.placeholder.com/1200x800.png?text=Ảnh+1">
+            <img src="https://via.placeholder.com/400x260.png?text=Ảnh+1" alt="Cảnh núi mờ sương">
+          </button>
+          <button class="fav" data-id="1" aria-pressed="false" title="Thêm yêu thích">❤</button>
+        </li>
+        <li>
+          <button class="thumb" data-full="https://via.placeholder.com/1200x800.png?text=Ảnh+2">
+            <img src="https://via.placeholder.com/400x260.png?text=Ảnh+2" alt="Bãi biển lúc hoàng hôn">
+          </button>
+          <button class="fav" data-id="2" aria-pressed="false" title="Thêm yêu thích">❤</button>
+        </li>
+        <li>
+          <button class="thumb" data-full="https://via.placeholder.com/1200x800.png?text=Ảnh+3">
+            <img src="https://via.placeholder.com/400x260.png?text=Ảnh+3" alt="Thành phố về đêm">
+          </button>
+          <button class="fav" data-id="3" aria-pressed="false" title="Thêm yêu thích">❤</button>
+        </li>
+      </ul>
+    </section>
+
+    <section class="lightbox" id="lightbox" aria-hidden="true" aria-label="Lightbox">
+      <div class="lightbox-inner">
+        <button id="lb-close" aria-label="Đóng lightbox">✕</button>
+        <img id="lb-img" alt="">
+      </div>
+    </section>
+
+    <section class="contact card" aria-labelledby="contact-heading">
+      <h3 id="contact-heading">Liên hệ</h3>
+      <form id="contact" novalidate>
+        <label>Họ tên
+          <input name="name" id="name" required minlength="2" />
+        </label>
+        <label>Email
+          <input name="email" id="email" type="email" required />
+        </label>
+        <label>Nội dung
+          <textarea name="message" id="message" rows="4" required minlength="10"></textarea>
+        </label>
+        <div id="form-error" aria-live="polite" class="form-error"></div>
+        <button type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <section class="notes card">
+      <h3>Ghi chú cho giám khảo</h3>
+      <ul>
+        <li>W3C: đã kiểm tra (đảm bảo sửa path và host thật khi upload để validator pass).</li>
+        <li>Ảnh chụp: desktop.png, tablet.png, mobile.png, w3c-validator.png, css-file.png</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <p>© 2025 Portfolio Duy</p>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

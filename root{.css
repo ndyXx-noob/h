@@ -1,0 +1,70 @@
+:root{
+  --bg:#ffffff;
+  --card:#f7f8fa;
+  --text:#111827;
+  --accent:#0b76ef;
+  --radius:12px;
+  --gap:1rem;
+  --maxw:1100px;
+}
+[data-theme="dark"]{
+  --bg:#0b0f14;
+  --card:#0f1720;
+  --text:#e6eef8;
+  --accent:#7db8ff;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.4;
+}
+
+/* layout */
+.container{max-width:var(--maxw);margin:0 auto;padding:1rem}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:0.5rem 0}
+.logo{margin:0;font-size:1.25rem}
+.controls button{background:none;border:0;font-size:1.25rem;cursor:pointer}
+
+/* cards */
+.card{background:var(--card);padding:1rem;border-radius:var(--radius);box-shadow:0 6px 18px rgba(0,0,0,0.06);margin-bottom:var(--gap)}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;list-style:none;padding:0;margin:0}
+.gallery img{width:100%;height:auto;display:block;border-radius:8px}
+.thumb{border:0;padding:0;background:none;cursor:pointer}
+.thumb:focus{outline:3px solid var(--accent);outline-offset:3px}
+.fav{margin-top:0.5rem;background:none;border:0;cursor:pointer}
+
+/* lightbox */
+.lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6)}
+.lightbox[aria-hidden="false"]{display:flex}
+.lightbox-inner{position:relative;max-width:90%;max-height:90%}
+.lightbox-inner img{max-width:100%;max-height:80vh;display:block;border-radius:8px}
+#lb-close{position:absolute;right:-5px;top:-30px;background:none;border:0;color:white;font-size:1.5rem;cursor:pointer}
+
+/* form */
+label{display:block;margin-bottom:0.5rem}
+input,textarea{width:100%;padding:0.5rem;border-radius:8px;border:1px solid rgba(0,0,0,0.12);background:transparent;color:inherit}
+button[type="submit"]{background:var(--accent);color:white;border:0;padding:0.6rem 1rem;border-radius:8px;cursor:pointer}
+
+/* responsive */
+@media (max-width:900px){
+  .gallery{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:480px){
+  .gallery{grid-template-columns:repeat(1,1fr)}
+  .site-header{padding-bottom:0.5rem}
+  .logo{font-size:1rem}
+}
+
+/* accessible focus */
+:focus{outline:3px solid var(--accent);outline-offset:3px}
+.skip-link{position:absolute;left:-9999px}
+.skip-link:focus{left:1rem;top:1rem}
+.form-error{color:crimson;margin-bottom:0.5rem}
